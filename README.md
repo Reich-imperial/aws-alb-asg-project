@@ -15,7 +15,7 @@ Target Group (health check: GET / every 30s)
 Auto Scaling Group
 ├── app-instance-1 (us-east-1a) — Nginx
 ├── app-instance-2 (us-east-1b) — Nginx
-├── app-instance-3 (us-east-1a) ← launched when CPU > 70%
+├── app-instance-3 (us-east-1a) ← launched when CPU > 40%
 └── app-instance-N ...           ← scales up to max=6
 ```
 
@@ -23,7 +23,7 @@ Auto Scaling Group
 
 - Application Load Balancer distributing traffic across multiple EC2 instances
 - Auto Scaling Group with min=2, max=6, desired=2
-- Target Tracking scaling policy — maintains CPU at 70%
+- Target Tracking scaling policy — maintains CPU at 40%
 - Self-healing — failed instances automatically replaced
 - Security group chaining — app servers only accept traffic from ALB SG
 - Apache Bench stress testing to trigger real scaling events
@@ -45,7 +45,7 @@ bash cleanup-alb-asg.sh
 
 1. Open AWS Console → EC2 → Auto Scaling Groups → samson-asg → Activity
 2. Open CloudWatch → Metrics → EC2 → CPU Utilization
-3. Watch new instances appear as CPU rises above 70%
+3. Watch new instances appear as CPU rises above 40%
 4. Watch instances disappear after 5 minutes of low CPU (scale in cooldown)
 
 ## Skills demonstrated

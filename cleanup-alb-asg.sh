@@ -1,3 +1,4 @@
+
 #!/bin/bash
 # ============================================================
 # cleanup-alb-asg.sh — tear down all P3 resources
